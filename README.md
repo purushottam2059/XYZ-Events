@@ -43,6 +43,24 @@ The platform supports technical conferences, internal training programs, worksho
 - Responsive user interface.
 - Protected frontend routes and backend API authorization.
 
+
+## Application Screenshots
+
+### Home Page
+![XYZ Events Home Page](screenshots/home.png)
+
+### Events Page
+![XYZ Events Listing](screenshots/events.png)
+
+### SuperAdmin Dashboard
+![SuperAdmin Dashboard](screenshots/admin-dashboard.png)
+
+### Organiser Dashboard
+![Organiser Dashboard](screenshots/organiser-dashboard.png)
+
+### Participant Dashboard
+![Participant Dashboard](screenshots/participant-dashboard.png)
+
 ## Technology Stack
 
 | Area | Technologies |
