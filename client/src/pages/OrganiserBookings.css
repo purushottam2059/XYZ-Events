@@ -1,0 +1,378 @@
+
+/* ==========================================
+   XYZ EVENTS - ORGANISER BOOKINGS
+   Modern Blue Theme
+========================================== */
+
+.organiser-bookings-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f1f5ff 0%, #eff6ff 100%);
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.organiser-bookings-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.organiser-bookings-header {
+    margin-bottom: 25px;
+}
+
+.organiser-bookings-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin: 0 0 10px;
+}
+
+.organiser-bookings-header p {
+    color: #64748b;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* ==========================================
+   ALL BOOKINGS LINK
+========================================== */
+
+.all-bookings-link,
+.empty-bookings a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 11px 20px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.all-bookings-link:hover,
+.empty-bookings a:hover {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   BOOKINGS TABLE WRAPPER
+========================================== */
+
+.organiser-bookings-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(37, 99, 235, 0.08);
+}
+
+/* ==========================================
+   BOOKINGS TABLE
+========================================== */
+
+.organiser-bookings-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.organiser-bookings-table th,
+.organiser-bookings-table td {
+    padding: 17px 18px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.organiser-bookings-table th {
+    background: #1e40af;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.organiser-bookings-table td {
+    color: #334155;
+    font-size: 14px;
+}
+
+.organiser-bookings-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.organiser-bookings-table tbody tr:hover {
+    background: #eff6ff;
+}
+
+.organiser-bookings-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================
+   BOOKING STATUS
+========================================== */
+
+.booking-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 85px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.booking-status.confirmed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.booking-status.waitlisted {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.booking-status.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ==========================================
+   ERROR MESSAGE
+========================================== */
+
+.organiser-bookings-error {
+    color: #b91c1c;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    padding: 14px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ==========================================
+   EMPTY BOOKINGS
+========================================== */
+
+.empty-bookings {
+    text-align: center;
+    background: #ffffff;
+    padding: 55px 25px;
+    border: 1px solid #dbeafe;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(37, 99, 235, 0.07);
+}
+
+.empty-bookings h2 {
+    color: #1e3a8a;
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.empty-bookings p {
+    color: #64748b;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* ==========================================
+   LOADING TEXT
+========================================== */
+
+.organiser-bookings-container > p {
+    color: #475569;
+    font-size: 15px;
+}
+
+/* ==========================================
+   SEPARATE BOOKING STATUS TABLES
+========================================== */
+
+.booking-section {
+    margin-top: 30px;
+}
+
+.booking-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+    padding: 15px 18px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.booking-section-header h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* Individual Booking Count */
+
+.booking-section-count {
+    min-width: auto;
+    height: auto;
+    padding: 8px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   CONFIRMED - GREEN
+========================================== */
+
+.confirmed-section .booking-section-header {
+    border-left: 5px solid #16a34a;
+}
+
+.confirmed-section .booking-section-header h2 {
+    color: #166534;
+}
+
+.confirmed-section .booking-section-count {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* ==========================================
+   WAITLISTED - AMBER
+========================================== */
+
+.waitlisted-section .booking-section-header {
+    border-left: 5px solid #d97706;
+}
+
+.waitlisted-section .booking-section-header h2 {
+    color: #92400e;
+}
+
+.waitlisted-section .booking-section-count {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* ==========================================
+   CANCELLED - RED
+========================================== */
+
+.cancelled-section .booking-section-header {
+    border-left: 5px solid #dc2626;
+}
+
+.cancelled-section .booking-section-header h2 {
+    color: #991b1b;
+}
+
+.cancelled-section .booking-section-count {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ==========================================
+   EMPTY STATUS TABLE
+========================================== */
+
+.booking-section-empty {
+    padding: 22px;
+    background: #ffffff;
+    color: #64748b;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+    .organiser-bookings-container {
+        width: 95%;
+        margin: 22px auto;
+        padding: 15px;
+    }
+
+    .organiser-bookings-header h1 {
+        font-size: 26px;
+    }
+
+    .organiser-bookings-header p {
+        font-size: 14px;
+    }
+
+    .organiser-bookings-table th,
+    .organiser-bookings-table td {
+        padding: 13px;
+    }
+}
+
+@media (max-width: 600px) {
+    .booking-section-header h2 {
+        font-size: 18px;
+    }
+
+    .booking-section {
+        margin-top: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .organiser-bookings-container {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .organiser-bookings-header h1 {
+        font-size: 23px;
+    }
+
+    .all-bookings-link {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .empty-bookings {
+        padding: 40px 15px;
+    }
+
+    .booking-section-header {
+        padding: 13px;
+    }
+
+    .booking-section-header h2 {
+        font-size: 16px;
+    }
+
+    .booking-section-count {
+        font-size: 12px;
+        padding: 7px 11px;
+    }
+}

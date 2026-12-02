@@ -1,0 +1,221 @@
+
+/* ==========================================
+   XYZ EVENTS - ORGANISER DASHBOARD
+   Blue-Purple Theme
+========================================== */
+
+.organiser-dashboard {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f4f6ff 0%, #eef1ff 50%, #f8f9ff 100%);
+    font-family: inherit;
+    color: #202b45;
+}
+
+/* Main Container */
+.organiser-container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 42px 0 60px;
+}
+
+/* Dashboard Heading */
+.organiser-container > h1 {
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 750;
+    color: #253b80;
+    margin: 0 0 10px;
+    letter-spacing: -0.6px;
+}
+
+.organiser-container > p {
+    font-size: 15px;
+    color: #68748e;
+    margin: 0 0 32px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   STATISTICS SECTION
+========================================== */
+
+.organiser-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 42px;
+}
+
+.organiser-stat-card {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5e9fa;
+    border-radius: 17px;
+    padding: 25px 26px;
+    min-height: 125px;
+    box-shadow: 0 5px 18px rgba(42, 65, 130, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.organiser-stat-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, #4776e6, #7654d6);
+}
+
+.organiser-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(42, 65, 130, 0.13);
+}
+
+.organiser-stat-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #68748e;
+    margin: 0 0 14px;
+    letter-spacing: 0.2px;
+}
+
+.organiser-stat-card p {
+    font-size: 32px;
+    font-weight: 750;
+    color: #304da0;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* ==========================================
+   QUICK ACTION CARDS
+========================================== */
+
+.organiser-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 12px;
+}
+
+.organiser-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: #ffffff;
+    border: 1px solid #e5e9fa;
+    border-radius: 18px;
+    padding: 28px 27px;
+    min-height: 225px;
+    box-shadow: 0 5px 18px rgba(42, 65, 130, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.organiser-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(42, 65, 130, 0.12);
+}
+
+.organiser-card h2 {
+    color: #304da0;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.organiser-card p {
+    color: #707c95;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 24px;
+    flex: 1;
+}
+
+.organiser-card a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 43px;
+    padding: 0 22px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #4776e6, #7654d6);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 650;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.organiser-card a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(91, 91, 205, 0.25);
+}
+
+/* ==========================================
+   LOADING AND ERROR MESSAGES
+========================================== */
+
+.organiser-container > p:not(:first-of-type) {
+    line-height: 1.6;
+}
+
+.organiser-container .admin-error {
+    background: #fff0f1;
+    border: 1px solid #ffd5d9;
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: #c0394b;
+    font-size: 14px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+    .organiser-stats,
+    .organiser-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .organiser-container {
+        width: 94%;
+    }
+}
+
+@media (max-width: 600px) {
+    .organiser-container {
+        width: 92%;
+        padding: 28px 0 40px;
+    }
+
+    .organiser-container > h1 {
+        font-size: 25px;
+    }
+
+    .organiser-container > p {
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .organiser-stats,
+    .organiser-cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .organiser-stat-card {
+        min-height: 105px;
+        padding: 21px 23px;
+    }
+
+    .organiser-stat-card p {
+        font-size: 29px;
+    }
+
+    .organiser-card {
+        min-height: 195px;
+        padding: 24px;
+    }
+}

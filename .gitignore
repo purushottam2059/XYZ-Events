@@ -1,0 +1,41 @@
+
+# =========================
+# FRONTEND - NODE / VITE
+# =========================
+client/node_modules/
+client/dist/
+client/.vite/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+client/.env
+client/.env.*
+!client/.env.example
+
+# =========================
+# BACKEND - .NET
+# =========================
+**/bin/
+**/obj/
+
+# User secrets and local settings
+**/secrets.json
+**/appsettings.Local.json
+**/appsettings.Development.json
+
+# =========================
+# IDE / EDITOR
+# =========================
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# =========================
+# LOGS
+# =========================
+*.log
+npm-debug.log*

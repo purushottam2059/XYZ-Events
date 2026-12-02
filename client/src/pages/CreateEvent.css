@@ -1,0 +1,207 @@
+
+/* ==========================================
+   XYZ EVENTS - CREATE EVENT PAGE
+   Blue-Purple Theme
+========================================== */
+
+.create-event-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f4f6ff 0%, #eef1ff 55%, #f8f9ff 100%);
+    font-family: inherit;
+    color: #202b45;
+}
+
+/* Main Container */
+.create-event-container {
+    width: min(760px, 92%);
+    margin: 38px auto 55px;
+    padding: 36px 42px;
+    background: #ffffff;
+    border: 1px solid #e5e9fa;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(42, 65, 130, 0.09);
+}
+
+/* Heading */
+.create-event-container h1 {
+    color: #304da0;
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    margin: 0 0 10px;
+}
+
+.create-event-container > p {
+    color: #75809a;
+    font-size: 15px;
+    margin: 0 0 28px;
+    line-height: 1.6;
+}
+
+/* Form Layout */
+.create-event-form {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+/* Labels */
+.create-event-form label {
+    color: #34446b;
+    font-size: 14px;
+    font-weight: 650;
+    margin-top: 8px;
+}
+
+/* Input Fields */
+.create-event-form input,
+.create-event-form textarea,
+.create-event-form select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce2f2;
+    border-radius: 10px;
+    background: #fbfcff;
+    color: #263451;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease,
+                background 0.2s ease;
+}
+
+.create-event-form input::placeholder,
+.create-event-form textarea::placeholder {
+    color: #a0a9bb;
+}
+
+/* Focus State */
+.create-event-form input:focus,
+.create-event-form textarea:focus,
+.create-event-form select:focus {
+    background: #ffffff;
+    border-color: #6478df;
+    box-shadow: 0 0 0 4px rgba(100, 120, 223, 0.12);
+}
+
+/* Textarea */
+.create-event-form textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Select */
+.create-event-form select {
+    cursor: pointer;
+}
+
+/* Date Input */
+.create-event-form input[type="datetime-local"] {
+    cursor: pointer;
+}
+
+/* Number Input */
+.create-event-form input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* Submit Button */
+.create-event-form button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 20px;
+    padding: 13px 20px;
+    background: linear-gradient(135deg, #4776e6, #7654d6);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(91, 91, 205, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+                opacity 0.2s ease;
+}
+
+.create-event-form button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 19px rgba(91, 91, 205, 0.28);
+}
+
+.create-event-form button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.create-event-form button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Error Message */
+.create-event-form .form-error {
+    padding: 12px 15px;
+    margin: 8px 0 0;
+    color: #c0394b;
+    background: #fff0f1;
+    border: 1px solid #ffd5d9;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Success Message */
+.create-event-form .form-success {
+    padding: 12px 15px;
+    margin: 8px 0 0;
+    color: #2456a6;
+    background: #eef3ff;
+    border: 1px solid #d7e2ff;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+    .create-event-container {
+        width: 92%;
+        padding: 30px;
+        margin: 28px auto 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .create-event-container {
+        width: 92%;
+        padding: 23px 19px;
+        margin: 20px auto 32px;
+        border-radius: 15px;
+    }
+
+    .create-event-container h1 {
+        font-size: 25px;
+    }
+
+    .create-event-container > p {
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .create-event-form input,
+    .create-event-form textarea,
+    .create-event-form select {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .create-event-form button {
+        min-height: 46px;
+    }
+}
