@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "http://localhost:5064/api",
+    baseURL: "https://xyz-events-api-ecdzc3a7dce5f7gk.centralindia-01.azurewebsites.net/api",
     headers: {
         "Content-Type": "application/json"
     }

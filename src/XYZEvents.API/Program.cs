@@ -13,13 +13,17 @@ using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// CORS Configuration
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReact", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
+        policy.WithOrigins(
+            "http://localhost:5173",
+            "https://gray-desert-0dfc2b200.3.azurestaticapps.net"
+        )
+        .AllowAnyHeader()
+        .AllowAnyMethod();
     });
 });
 
@@ -72,6 +76,7 @@ builder.Services.AddControllers()
             new JsonStringEnumConverter()
         );
     });
+
 builder.Services.AddOpenApi();
 
 // Swagger configuration
