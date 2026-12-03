@@ -34,12 +34,6 @@ public class AuthService
                 "Full name, email and password are required.");
         }
 
-        if (request.Role != "Participant")
-        {
-            throw new ArgumentException(
-                "Public registration is only available for Participants.");
-        }
-
         var existingUser = await _userManager.FindByEmailAsync(
             request.Email);
 
@@ -65,7 +59,21 @@ public class AuthService
                 string.Join("; ", result.Errors.Select(e => e.Description)));
         }
 
-        await _userManager.AddToRoleAsync(user, "Participant");
+        // Always assign the Participant role during public registration.
+        var roleResult = await _userManager.AddToRoleAsync(
+            user,
+            "Participant"
+        );
+
+        // Delete the newly created account if role assignment fails.
+        if (!roleResult.Succeeded)
+        {
+            await _userManager.DeleteAsync(user);
+
+            throw new InvalidOperationException(
+                "Unable to assign the Participant role. Registration failed."
+            );
+        }
 
         return await GenerateTokenAsync(user);
     }

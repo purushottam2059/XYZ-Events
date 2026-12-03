@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -36,14 +37,17 @@ public class UsersController : ControllerBase
             var userRoles = await _userManager.GetRolesAsync(user);
 
             if (!string.IsNullOrWhiteSpace(search) &&
-                !(user.FullName.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                  (user.Email?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false)))
+                !(user.FullName.Contains(
+                    search, StringComparison.OrdinalIgnoreCase) ||
+                  (user.Email?.Contains(
+                    search, StringComparison.OrdinalIgnoreCase) ?? false)))
             {
                 continue;
             }
 
             if (!string.IsNullOrWhiteSpace(role) &&
-                !userRoles.Contains(role, StringComparer.OrdinalIgnoreCase))
+                !userRoles.Contains(
+                    role, StringComparer.OrdinalIgnoreCase))
             {
                 continue;
             }
@@ -73,7 +77,12 @@ public class UsersController : ControllerBase
         var user = await _userManager.FindByIdAsync(id);
 
         if (user == null)
-            return NotFound(new { message = "User not found." });
+        {
+            return NotFound(new
+            {
+                message = "User not found."
+            });
+        }
 
         var roles = await _userManager.GetRolesAsync(user);
 
@@ -98,23 +107,43 @@ public class UsersController : ControllerBase
         string id,
         [FromBody] UpdateUserRoleRequest request)
     {
-        if (string.IsNullOrWhiteSpace(request.Role))
-            return BadRequest(new { message = "Role is required." });
+        if (request == null ||
+            string.IsNullOrWhiteSpace(request.Role))
+        {
+            return BadRequest(new
+            {
+                message = "Role is required."
+            });
+        }
 
         var newRole = request.Role.Trim();
 
         if (!await _roleManager.RoleExistsAsync(newRole))
-            return BadRequest(new { message = "Invalid role." });
+        {
+            return BadRequest(new
+            {
+                message = "Invalid role."
+            });
+        }
 
         var user = await _userManager.FindByIdAsync(id);
 
         if (user == null)
-            return NotFound(new { message = "User not found." });
+        {
+            return NotFound(new
+            {
+                message = "User not found."
+            });
+        }
 
-        var currentAdminId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var currentAdminId = User.FindFirstValue(
+            ClaimTypes.NameIdentifier);
 
+        // Prevent an administrator from removing their own role.
         if (user.Id == currentAdminId &&
-            newRole != "SuperAdmin")
+            !string.Equals(
+                newRole, "SuperAdmin",
+                StringComparison.OrdinalIgnoreCase))
         {
             return BadRequest(new
             {
@@ -124,7 +153,8 @@ public class UsersController : ControllerBase
 
         var currentRoles = await _userManager.GetRolesAsync(user);
 
-        if (currentRoles.Contains(newRole))
+        if (currentRoles.Contains(
+            newRole, StringComparer.OrdinalIgnoreCase))
         {
             return BadRequest(new
             {
@@ -132,6 +162,31 @@ public class UsersController : ControllerBase
             });
         }
 
+        // Protect the last remaining SuperAdmin.
+        var isCurrentlySuperAdmin = currentRoles.Any(
+            r => string.Equals(
+                r, "SuperAdmin",
+                StringComparison.OrdinalIgnoreCase));
+
+        var isNewRoleSuperAdmin = string.Equals(
+            newRole, "SuperAdmin",
+            StringComparison.OrdinalIgnoreCase);
+
+        if (isCurrentlySuperAdmin && !isNewRoleSuperAdmin)
+        {
+            var superAdmins = await _userManager.GetUsersInRoleAsync(
+                "SuperAdmin");
+
+            if (superAdmins.Count <= 1)
+            {
+                return BadRequest(new
+                {
+                    message = "The last SuperAdmin cannot be demoted. Assign another SuperAdmin first."
+                });
+            }
+        }
+
+        // Remove existing roles.
         var removeResult = await _userManager.RemoveFromRolesAsync(
             user, currentRoles);
 
@@ -140,18 +195,38 @@ public class UsersController : ControllerBase
             return BadRequest(new
             {
                 message = "Unable to remove existing roles.",
-                errors = removeResult.Errors.Select(e => e.Description)
+                errors = removeResult.Errors.Select(
+                    e => e.Description)
             });
         }
 
-        var addResult = await _userManager.AddToRoleAsync(user, newRole);
+        // Assign the requested role.
+        var addResult = await _userManager.AddToRoleAsync(
+            user, newRole);
 
         if (!addResult.Succeeded)
         {
+            // Restore the previous roles if assignment fails.
+            var restoreResult = await _userManager.AddToRolesAsync(
+                user, currentRoles);
+
+            if (!restoreResult.Succeeded)
+            {
+                return StatusCode(500, new
+                {
+                    message = "Role assignment failed, and restoring the previous roles also failed. Administrator attention is required.",
+                    assignmentErrors = addResult.Errors.Select(
+                        e => e.Description),
+                    restorationErrors = restoreResult.Errors.Select(
+                        e => e.Description)
+                });
+            }
+
             return BadRequest(new
             {
-                message = "Unable to assign the new role.",
-                errors = addResult.Errors.Select(e => e.Description)
+                message = "Unable to assign the new role. Previous roles have been restored.",
+                errors = addResult.Errors.Select(
+                    e => e.Description)
             });
         }
 
